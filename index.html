@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Apex Plumbing & Heating Manchester | 24/7 Emergency Plumber</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root {
+  --navy: #060e1e;
+  --navy2: #0d1f3c;
+  --navy3: #122550;
+  --orange: #ff6b1a;
+  --orange2: #e85a09;
+  --orange-glow: rgba(255,107,26,0.35);
+  --white: #ffffff;
+  --light: #f4f6fb;
+  --grey: #6b7280;
+  --border: #e5e7eb;
+  --card-bg: #ffffff;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--navy);background:var(--white);overflow-x:hidden}
+
+/* ─── CURSOR GLOW ─── */
+.cursor-glow{
+  position:fixed;width:400px;height:400px;
+  background:radial-gradient(circle,rgba(255,107,26,0.06) 0%,transparent 70%);
+  border-radius:50%;pointer-events:none;z-index:0;
+  transform:translate(-50%,-50%);transition:opacity 0.3s;
+}
+
+/* ─── PARTICLES ─── */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.particle{
+  position:absolute;border-radius:50%;
+  background:var(--orange);opacity:0;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(100vh) scale(0);opacity:0}
+  10%{opacity:0.15}
+  90%{opacity:0.05}
+  100%{transform:translateY(-10vh) scale(1);opacity:0}
+}
+
+/* ─── HEADER ─── */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  background:rgba(6,14,30,0.85);backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,107,26,0.15);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;height:64px;
+  transition:background 0.3s;
+}
+.logo{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Oswald',sans-serif;font-size:24px;font-weight:700;
+  color:var(--white);letter-spacing:1px;text-transform:uppercase;
+}
+.logo-icon{
+  width:36px;height:36px;background:var(--orange);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:var(--white);
+  animation:spinGlow 4s ease-in-out infinite;
+}
+@keyframes spinGlow{
+  0%,100%{box-shadow:0 0 0 0 var(--orange-glow)}
+  50%{box-shadow:0 0 20px 8px var(--orange-glow)}
+}
+.logo span{color:var(--orange)}
+nav{display:flex;align-items:center;gap:28px}
+nav a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.2s}
+nav a:hover{color:var(--orange)}
+@media(max-width:768px){nav{display:none}}
+.header-call{
+  background:var(--orange);color:var(--white);
+  padding:10px 22px;border-radius:8px;
+  font-weight:600;font-size:14px;
+  text-decoration:none;display:flex;align-items:center;gap:8px;
+  transition:all 0.2s;position:relative;overflow:hidden;
+}
+.header-call::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,0.2) 50%,transparent 70%);
+  transform:translateX(-100%);transition:transform 0.5s;
+}
+.header-call:hover::before{transform:translateX(100%)}
+.header-call:hover{background:var(--orange2);transform:translateY(-1px);box-shadow:0 6px 20px var(--orange-glow)}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;
+  background:var(--navy);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:100px 24px 80px;
+  position:relative;overflow:hidden;
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,107,26,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,107,26,0.04) 1px,transparent 1px);
+  background-size:60px 60px;
+  animation:gridPan 20s linear infinite;
+}
+@keyframes gridPan{from{transform:translate(0,0)}to{transform:translate(60px,60px)}}
+.hero-vignette{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,transparent 30%,var(--navy) 80%);
+}
+.hero-orb{
+  position:absolute;border-radius:50%;filter:blur(80px);animation:orbFloat 8s ease-in-out infinite;
+}
+.orb1{width:500px;height:500px;background:rgba(255,107,26,0.12);top:-100px;right:-100px;animation-delay:0s}
+.orb2{width:400px;height:400px;background:rgba(26,100,255,0.08);bottom:-50px;left:-100px;animation-delay:3s}
+@keyframes orbFloat{
+  0%,100%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(30px,-30px) scale(1.1)}
+}
+
+.hero-content{position:relative;z-index:2;max-width:800px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,107,26,0.12);border:1px solid rgba(255,107,26,0.3);
+  color:var(--orange);padding:8px 18px;border-radius:100px;
+  font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:28px;
+  animation:fadeSlideDown 0.8s ease forwards;
+}
+.badge-dot{width:7px;height:7px;background:var(--orange);border-radius:50%;animation:blink 1.5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+
+.hero h1{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(48px,10vw,90px);
+  font-weight:700;color:var(--white);
+  line-height:1;margin-bottom:8px;
+  text-transform:uppercase;letter-spacing:-1px;
+  animation:fadeSlideUp 0.9s ease 0.2s both;
+}
+.hero h1 .line2{
+  color:transparent;
+  -webkit-text-stroke:2px var(--orange);
+  display:block;
+}
+.hero h1 .accent{color:var(--orange)}
+
+.hero-sub{
+  color:rgba(255,255,255,0.6);font-size:clamp(16px,3vw,20px);
+  max-width:540px;margin:20px auto 40px;line-height:1.65;
+  animation:fadeSlideUp 0.9s ease 0.4s both;
+}
+
+.hero-btns{
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+  width:100%;max-width:360px;margin:0 auto;
+  animation:fadeSlideUp 0.9s ease 0.6s both;
+}
+.btn-call{
+  background:var(--orange);color:var(--white);
+  padding:20px 32px;border-radius:12px;
+  font-size:20px;font-weight:700;
+  text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;position:relative;overflow:hidden;
+  box-shadow:0 0 0 0 var(--orange-glow);
+  animation:callPulse 2.5s ease-in-out infinite;
+  transition:transform 0.2s;
+}
+.btn-call:active{transform:scale(0.97)}
+@keyframes callPulse{
+  0%,100%{box-shadow:0 8px 32px var(--orange-glow)}
+  50%{box-shadow:0 8px 60px rgba(255,107,26,0.6),0 0 0 12px rgba(255,107,26,0.08)}
+}
+.btn-call .phone-ring{animation:ring 1s ease-in-out infinite}
+@keyframes ring{
+  0%,100%{transform:rotate(0deg)}
+  20%{transform:rotate(-15deg)}
+  40%{transform:rotate(15deg)}
+  60%{transform:rotate(-10deg)}
+  80%{transform:rotate(10deg)}
+}
+.btn-outline{
+  border:1.5px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.85);
+  padding:15px 32px;border-radius:12px;
+  font-size:15px;font-weight:600;
+  text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;transition:all 0.2s;
+}
+.btn-outline:hover{border-color:var(--orange);color:var(--orange);background:rgba(255,107,26,0.07)}
+
+.hero-stats{
+  display:flex;gap:40px;margin-top:64px;justify-content:center;flex-wrap:wrap;
+  animation:fadeSlideUp 0.9s ease 0.8s both;
+}
+.stat{text-align:center;position:relative}
+.stat::after{
+  content:'';position:absolute;right:-20px;top:50%;transform:translateY(-50%);
+  width:1px;height:40px;background:rgba(255,255,255,0.1);
+}
+.stat:last-child::after{display:none}
+.stat-num{
+  font-family:'Oswald',sans-serif;font-size:40px;font-weight:700;
+  color:var(--orange);line-height:1;
+  text-shadow:0 0 30px var(--orange-glow);
+}
+.stat-label{color:rgba(255,255,255,0.5);font-size:11px;text-transform:uppercase;letter-spacing:1.5px;margin-top:6px}
+
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeSlideDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── TRUST BAR ─── */
+.trust-bar{
+  background:var(--orange);padding:18px 24px;
+  display:flex;justify-content:center;flex-wrap:wrap;gap:28px;
+  position:relative;overflow:hidden;
+}
+.trust-bar::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(
+    -45deg,transparent,transparent 10px,
+    rgba(255,255,255,0.04) 10px,rgba(255,255,255,0.04) 20px
+  );
+}
+.trust-item{
+  display:flex;align-items:center;gap:8px;
+  color:var(--white);font-weight:600;font-size:14px;
+  position:relative;z-index:1;
+}
+.trust-item i{font-size:18px}
+
+/* ─── SECTION BASE ─── */
+section{padding:90px 24px}
+.container{max-width:1100px;margin:0 auto}
+.section-eyebrow{
+  color:var(--orange);font-size:12px;font-weight:700;
+  text-transform:uppercase;letter-spacing:2.5px;margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.section-eyebrow::before{content:'';width:24px;height:2px;background:var(--orange)}
+.section-title{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(34px,5vw,56px);font-weight:700;
+  text-transform:uppercase;line-height:1.05;margin-bottom:16px;
+}
+.section-sub{color:var(--grey);font-size:16px;max-width:500px;line-height:1.7;margin-bottom:56px}
+
+/* ─── SERVICES ─── */
+.services-bg{background:var(--light)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.service-card{
+  background:var(--white);border-radius:16px;
+  padding:36px 28px;
+  border:1px solid var(--border);
+  position:relative;overflow:hidden;
+  cursor:default;
+  transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.35s ease;
+}
+.service-card::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,107,26,0.04),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.service-card:hover{transform:translateY(-10px) rotate(-0.5deg);box-shadow:0 24px 60px rgba(0,0,0,0.12)}
+.service-card:hover::after{opacity:1}
+.service-top-bar{
+  position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--orange),var(--orange2));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.service-card:hover .service-top-bar{transform:scaleX(1)}
+.service-icon-wrap{
+  width:60px;height:60px;border-radius:14px;
+  background:rgba(255,107,26,0.08);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:22px;transition:all 0.3s;
+}
+.service-card:hover .service-icon-wrap{background:var(--orange);transform:scale(1.1) rotate(-5deg)}
+.service-icon-wrap i{color:var(--orange);font-size:26px;transition:color 0.3s}
+.service-card:hover .service-icon-wrap i{color:var(--white)}
+.service-card h3{font-size:18px;font-weight:700;margin-bottom:10px;transition:color 0.2s}
+.service-card:hover h3{color:var(--orange)}
+.service-card p{color:var(--grey);font-size:14px;line-height:1.65}
+.service-arrow{
+  display:inline-flex;align-items:center;gap:6px;
+  color:var(--orange);font-size:13px;font-weight:600;
+  margin-top:16px;opacity:0;transform:translateX(-8px);
+  transition:all 0.3s;
+}
+.service-card:hover .service-arrow{opacity:1;transform:translateX(0)}
+
+/* ─── WHY US ─── */
+.why-split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+@media(max-width:768px){.why-split{grid-template-columns:1fr;gap:40px}}
+.why-visual{
+  position:relative;border-radius:20px;overflow:hidden;
+  background:var(--navy);min-height:440px;
+  display:flex;align-items:center;justify-content:center;
+}
+.why-visual-inner{
+  position:relative;z-index:2;text-align:center;padding:40px;
+}
+.big-rating{
+  font-family:'Oswald',sans-serif;font-size:100px;font-weight:700;
+  color:var(--white);line-height:1;
+  text-shadow:0 0 60px var(--orange-glow);
+}
+.big-rating span{color:var(--orange)}
+.rating-stars{color:#fbbf24;font-size:28px;margin:8px 0}
+.rating-label{color:rgba(255,255,255,0.6);font-size:14px;letter-spacing:1px;text-transform:uppercase}
+.why-visual-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(255,107,26,0.15) 0%,transparent 70%);
+  animation:breathe 4s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{opacity:0.6;transform:scale(1)}50%{opacity:1;transform:scale(1.1)}}
+.why-list{display:flex;flex-direction:column;gap:20px}
+.why-item{
+  display:flex;gap:18px;align-items:flex-start;
+  padding:22px;border-radius:14px;background:var(--light);
+  border:1px solid transparent;
+  transition:all 0.3s;
+}
+.why-item:hover{border-color:rgba(255,107,26,0.2);background:rgba(255,107,26,0.04);transform:translateX(8px)}
+.why-num{
+  width:40px;height:40px;border-radius:10px;
+  background:var(--orange);color:var(--white);
+  font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.why-item h4{font-size:15px;font-weight:700;margin-bottom:5px}
+.why-item p{color:var(--grey);font-size:13px;line-height:1.6}
+
+/* ─── TESTIMONIALS ─── */
+.reviews-bg{background:var(--navy);position:relative;overflow:hidden}
+.reviews-bg::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,107,26,0.05) 1px,transparent 1px);
+  background-size:30px 30px;
+}
+.reviews-bg .section-eyebrow{color:var(--orange)}
+.reviews-bg .section-title{color:var(--white)}
+.reviews-bg .section-sub{color:rgba(255,255,255,0.45)}
+.reviews-track{display:flex;gap:24px;overflow-x:auto;padding-bottom:16px;scrollbar-width:none}
+.reviews-track::-webkit-scrollbar{display:none}
+.review-card{
+  flex:0 0 340px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:18px;padding:32px;
+  transition:all 0.3s;position:relative;overflow:hidden;
+}
+.review-card::before{
+  content:'"';position:absolute;top:-10px;right:20px;
+  font-family:'Oswald',sans-serif;font-size:120px;font-weight:700;
+  color:rgba(255,107,26,0.08);line-height:1;pointer-events:none;
+}
+.review-card:hover{
+  background:rgba(255,107,26,0.08);
+  border-color:rgba(255,107,26,0.25);
+  transform:translateY(-6px);
+}
+.stars{color:#fbbf24;font-size:16px;margin-bottom:16px;letter-spacing:2px}
+.review-text{color:rgba(255,255,255,0.75);font-size:15px;line-height:1.7;margin-bottom:24px;font-style:italic}
+.reviewer{display:flex;align-items:center;gap:12px}
+.reviewer-av{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--orange);display:flex;align-items:center;justify-content:center;
+  color:var(--white);font-weight:700;font-size:16px;flex-shrink:0;
+}
+.reviewer-name{color:var(--white);font-weight:600;font-size:14px}
+.reviewer-date{color:rgba(255,255,255,0.35);font-size:12px;margin-top:2px}
+.google-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  background:rgba(255,255,255,0.07);padding:3px 8px;border-radius:4px;
+  color:rgba(255,255,255,0.4);font-size:10px;margin-top:4px;
+}
+
+/* ─── CONTACT ─── */
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:start}
+@media(max-width:768px){.contact-grid{grid-template-columns:1fr;gap:40px}}
+.contact-info-box{background:var(--navy);border-radius:20px;padding:40px;position:relative;overflow:hidden}
+.contact-info-box::after{
+  content:'';position:absolute;bottom:-40px;right:-40px;
+  width:180px;height:180px;border-radius:50%;
+  background:rgba(255,107,26,0.08);
+}
+.contact-detail{
+  display:flex;gap:16px;align-items:center;
+  padding:18px 0;border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.contact-detail:last-child{border-bottom:none}
+.contact-icon{
+  width:46px;height:46px;background:rgba(255,107,26,0.15);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--orange);font-size:18px;flex-shrink:0;
+}
+.contact-detail strong{display:block;color:var(--white);font-weight:600;font-size:14px;margin-bottom:3px}
+.contact-detail span{color:rgba(255,255,255,0.45);font-size:13px}
+.form-wrap{background:var(--light);border-radius:20px;padding:36px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:var(--navy)}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;padding:13px 16px;
+  border:1.5px solid var(--border);border-radius:10px;
+  font-size:15px;font-family:'DM Sans',sans-serif;
+  background:var(--white);color:var(--navy);
+  transition:border-color 0.2s,box-shadow 0.2s;
+  appearance:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  outline:none;border-color:var(--orange);
+  box-shadow:0 0 0 3px rgba(255,107,26,0.12);
+}
+.form-group textarea{resize:vertical;min-height:100px}
+.btn-submit{
+  background:var(--orange);color:var(--white);
+  border:none;width:100%;padding:16px;
+  border-radius:10px;font-size:16px;font-weight:700;
+  cursor:pointer;position:relative;overflow:hidden;
+  transition:all 0.2s;font-family:'DM Sans',sans-serif;
+}
+.btn-submit::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,0.2) 50%,transparent 70%);
+  transform:translateX(-100%);
+}
+.btn-submit:hover{background:var(--orange2);transform:translateY(-2px);box-shadow:0 8px 24px var(--orange-glow)}
+.btn-submit:hover::before{transform:translateX(100%);transition:transform 0.5s}
+.success-msg{
+  display:none;background:#d1fae5;border:1px solid #6ee7b7;
+  color:#065f46;padding:14px 16px;border-radius:10px;
+  font-weight:600;margin-bottom:16px;text-align:center;
+}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--navy);color:rgba(255,255,255,0.4);
+  text-align:center;padding:32px 24px;font-size:13px;
+  border-top:1px solid rgba(255,107,26,0.15);
+}
+footer a{color:var(--orange);text-decoration:none}
+footer strong{color:rgba(255,255,255,0.7)}
+
+/* ─── FLOATING CALL ─── */
+.float-call{
+  position:fixed;bottom:28px;right:28px;z-index:998;
+  background:var(--orange);color:var(--white);
+  width:64px;height:64px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;text-decoration:none;
+  box-shadow:0 0 0 0 var(--orange-glow);
+  animation:floatCallPulse 2s ease-in-out infinite;
+}
+@keyframes floatCallPulse{
+  0%,100%{box-shadow:0 6px 24px var(--orange-glow)}
+  50%{box-shadow:0 6px 24px rgba(255,107,26,0.5),0 0 0 14px rgba(255,107,26,0.1)}
+}
+@media(min-width:768px){.float-call{display:none}}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ─── COUNTER ANIMATION ─── */
+.count-up{display:inline-block}
+
+/* ─── EMERGENCY BANNER ─── */
+.emergency-banner{
+  background:linear-gradient(90deg,var(--navy2),var(--navy));
+  border:1px solid rgba(255,107,26,0.2);
+  border-radius:14px;padding:24px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;margin-top:56px;flex-wrap:wrap;
+}
+.emergency-banner-text{color:rgba(255,255,255,0.7);font-size:15px}
+.emergency-banner-text strong{color:var(--white);display:block;font-size:18px;margin-bottom:4px}
+.emergency-call-btn{
+  background:var(--orange);color:var(--white);
+  padding:14px 28px;border-radius:10px;
+  font-size:16px;font-weight:700;
+  text-decoration:none;display:flex;align-items:center;gap:10px;
+  white-space:nowrap;flex-shrink:0;
+  animation:callPulse 2s ease-in-out infinite;
+}
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+<div id="particles"></div>
+
+<!-- HEADER -->
+<header id="mainHeader">
+  <div class="logo">
+    <div class="logo-icon"><i class="fas fa-droplet"></i></div>
+    Apex<span>Flow</span>
+  </div>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="tel:01614920011" class="header-call">
+    <i class="fas fa-phone"></i> 0161 492 0011
+  </a>
+</header>
+
+<!-- FLOATING CALL -->
+<a href="tel:01614920011" class="float-call"><i class="fas fa-phone"></i></a>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-vignette"></div>
+  <div class="orb1 hero-orb"></div>
+  <div class="orb2 hero-orb"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="badge-dot"></span> Now Accepting New Customers</div>
+    <h1>
+      Manchester's<br/>
+      <span class="line2">Finest</span>
+      <span class="accent"> Plumbers</span>
+    </h1>
+    <p class="hero-sub">Fast, honest, and affordable plumbing & heating. 24/7 emergency response across Greater Manchester. No call-out charge.</p>
+    <div class="hero-btns">
+      <a href="tel:01614920011" class="btn-call">
+        <i class="fas fa-phone phone-ring"></i> CALL NOW — 0161 492 0011
+      </a>
+      <a href="#contact" class="btn-outline"><i class="fas fa-calendar-check"></i> Book a Free Quote</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num"><span class="count-up" data-target="500">0</span>+</div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Emergency Cover</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num"><span class="count-up" data-target="12">0</span>+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5<i class="fas fa-star" style="font-size:28px;color:var(--orange)"></i></div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><i class="fas fa-clock"></i> 24/7 Emergency Callouts</div>
+  <div class="trust-item"><i class="fas fa-fire"></i> Gas Safe Registered</div>
+  <div class="trust-item"><i class="fas fa-shield-halved"></i> Fully Insured</div>
+  <div class="trust-item"><i class="fas fa-sterling-sign"></i> No Hidden Charges</div>
+  <div class="trust-item"><i class="fas fa-truck-fast"></i> 60-Min Response</div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-bg" id="services">
+  <div class="container">
+    <div class="section-eyebrow reveal">What We Do</div>
+    <h2 class="section-title reveal">Our Services</h2>
+    <p class="section-sub reveal">From a dripping tap to a full boiler replacement — we handle everything fast and cleanly.</p>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-top-bar"></div>
+        <div class="service-icon-wrap"><i class="fas fa-bolt"></i></div>
+        <h3>Emergency Repairs</h3>
+        <p>Burst pipes, flooding, or no hot water? We're there in under 60 minutes — day or night, 365 days a year.</p>
+        <div class="service-arrow">Learn more <i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.1s">
+        <div class="service-top-bar"></div>
+        <div class="service-icon-wrap"><i class="fas fa-fire-flame-curved"></i></div>
+        <h3>Boiler Installation & Service</h3>
+        <p>Gas Safe certified for all major boiler brands. New installs, annual servicing, and emergency breakdowns.</p>
+        <div class="service-arrow">Learn more <i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.2s">
+        <div class="service-top-bar"></div>
+        <div class="service-icon-wrap"><i class="fas fa-droplet"></i></div>
+        <h3>Leak Detection</h3>
+        <p>Advanced technology to pinpoint hidden leaks quickly — saving you thousands in water bills and structural damage.</p>
+        <div class="service-arrow">Learn more <i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.3s">
+        <div class="service-top-bar"></div>
+        <div class="service-icon-wrap"><i class="fas fa-bath"></i></div>
+        <h3>Bathroom Fitting</h3>
+        <p>Full bathroom installations and renovations. Supply & fit or fit-only — we work around your budget.</p>
+        <div class="service-arrow">Learn more <i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.1s">
+        <div class="service-top-bar"></div>
+        <div class="service-icon-wrap"><i class="fas fa-temperature-half"></i></div>
+        <h3>Central Heating</h3>
+        <p>Full system installation, powerflush, radiator swaps, and annual servicing. Keep warm all winter.</p>
+        <div class="service-arrow">Learn more <i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.2s">
+        <div class="service-top-bar"></div>
+        <div class="service-icon-wrap"><i class="fas fa-wrench"></i></div>
+        <h3>General Plumbing</h3>
+        <p>Taps, toilets, showers, stopcocks — no job too small. Quick, tidy, and always on time.</p>
+        <div class="service-arrow">Learn more <i class="fas fa-arrow-right"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="about">
+  <div class="container">
+    <div class="why-split">
+      <div class="why-visual reveal">
+        <div class="why-visual-bg"></div>
+        <div class="why-visual-inner">
+          <div class="big-rating">5.<span>0</span></div>
+          <div class="rating-stars">★★★★★</div>
+          <div class="rating-label">Google Rating · 200+ Reviews</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-eyebrow reveal">Why Choose Us</div>
+        <h2 class="section-title reveal">Manchester's Most<br/>Trusted Plumber</h2>
+        <p class="section-sub reveal">We're not a big faceless company. We're your local team — and we treat your home like our own.</p>
+        <div class="why-list">
+          <div class="why-item reveal">
+            <div class="why-num">01</div>
+            <div>
+              <h4>60-Minute Emergency Response</h4>
+              <p>We aim to be at your door within 60 minutes across Greater Manchester. No waiting around all day.</p>
+            </div>
+          </div>
+          <div class="why-item reveal" style="transition-delay:0.1s">
+            <div class="why-num">02</div>
+            <div>
+              <h4>Fixed Prices — No Nasty Surprises</h4>
+              <p>You get a clear price before we start. No call-out charges. No hidden extras. Ever.</p>
+            </div>
+          </div>
+          <div class="why-item reveal" style="transition-delay:0.2s">
+            <div class="why-num">03</div>
+            <div>
+              <h4>Gas Safe Registered & Fully Insured</h4>
+              <p>Every engineer is Gas Safe certified, DBS checked, and carries £2m public liability insurance.</p>
+            </div>
+          </div>
+          <div class="why-item reveal" style="transition-delay:0.3s">
+            <div class="why-num">04</div>
+            <div>
+              <h4>Clean & Tidy Guarantee</h4>
+              <p>Shoe covers. Dust sheets. We leave your home exactly as we found it — spotless.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="reviews-bg" id="reviews">
+  <div class="container">
+    <div class="section-eyebrow reveal">Google Reviews</div>
+    <h2 class="section-title reveal">What Manchester Says</h2>
+    <p class="section-sub reveal">Real reviews from real customers. Verified on Google.</p>
+    <div class="reviews-track reveal">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Called at 10pm with a burst pipe in the kitchen. James was there in 45 minutes, sorted it in half an hour, and charged exactly what he quoted. Absolute lifesaver."</p>
+        <div class="reviewer">
+          <div class="reviewer-av">S</div>
+          <div>
+            <div class="reviewer-name">Sarah Mitchell</div>
+            <div class="reviewer-date">2 weeks ago</div>
+            <div class="google-badge"><i class="fab fa-google"></i> Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Used ApexFlow for a full boiler replacement. Price was completely transparent from the start. The lads were professional, tidy, and explained everything. Brilliant service."</p>
+        <div class="reviewer">
+          <div class="reviewer-av">T</div>
+          <div>
+            <div class="reviewer-name">Tom Hargreaves</div>
+            <div class="reviewer-date">1 month ago</div>
+            <div class="google-badge"><i class="fab fa-google"></i> Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Two other plumbers couldn't find the leak. ApexFlow found it under the floorboards in 20 minutes with their detection kit. Saved me an absolute fortune. Cannot recommend enough."</p>
+        <div class="reviewer">
+          <div class="reviewer-av">R</div>
+          <div>
+            <div class="reviewer-name">Rachel Ogden</div>
+            <div class="reviewer-date">3 weeks ago</div>
+            <div class="google-badge"><i class="fab fa-google"></i> Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Had my bathroom completely refitted. Stunning result, finished on time and on budget. The team were respectful of the house and cleaned up every day. 10/10."</p>
+        <div class="reviewer">
+          <div class="reviewer-av">P</div>
+          <div>
+            <div class="reviewer-name">Patricia Webb</div>
+            <div class="reviewer-date">5 days ago</div>
+            <div class="google-badge"><i class="fab fa-google"></i> Google Review</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="emergency-banner reveal">
+      <div class="emergency-banner-text">
+        <strong>🚨 Got a plumbing emergency right now?</strong>
+        Don't wait — we have engineers on call 24 hours a day, 7 days a week.
+      </div>
+      <a href="tel:01614920011" class="emergency-call-btn">
+        <i class="fas fa-phone phone-ring"></i> 0161 492 0011
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="section-eyebrow reveal">Get In Touch</div>
+        <h2 class="section-title reveal">Book a Job<br/>or Get a Quote</h2>
+        <p style="color:var(--grey);font-size:15px;line-height:1.7;margin-bottom:32px" class="reveal">
+          For emergencies — call us directly. For quotes and planned work, fill in the form and we'll call you back within the hour.
+        </p>
+        <div class="contact-info-box reveal">
+          <div class="contact-detail">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <strong>Call or WhatsApp</strong>
+              <span>0161 492 0011</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <strong>Email Us</strong>
+              <span>hello@apexflowplumbing.co.uk</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <strong>Working Hours</strong>
+              <span>24/7 Emergencies · Mon–Sat 7am–8pm Bookings</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+            <div>
+              <strong>Service Area</strong>
+              <span>Manchester & Greater Manchester (15 mile radius)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="form-wrap reveal">
+        <div class="success-msg" id="successMsg"><i class="fas fa-circle-check"></i> &nbsp;Message sent! We'll call you back within the hour.</div>
+        <div class="form-group">
+          <label>Your Full Name</label>
+          <input type="text" id="fname" placeholder="e.g. John Smith"/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="fphone" placeholder="e.g. 07700 900 123"/>
+        </div>
+        <div class="form-group">
+          <label>What's the Problem?</label>
+          <select id="fproblem">
+            <option value="">Select a service...</option>
+            <option>🚨 Emergency – Burst Pipe / Flooding</option>
+            <option>🔥 Boiler Breakdown / No Heating</option>
+            <option>🔧 Boiler Service / Annual Check</option>
+            <option>💧 Leak Detection</option>
+            <option>🛁 Bathroom Fitting</option>
+            <option>🌡️ Central Heating / Radiators</option>
+            <option>🔩 General Plumbing</option>
+            <option>❓ Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Extra Details (optional)</label>
+          <textarea id="fdetails" placeholder="Tell us a bit more about the job..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitForm()">
+          Send Message &nbsp;<i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:8px">
+    <strong>ApexFlow Plumbing & Heating Ltd</strong> &nbsp;·&nbsp; Manchester, Greater Manchester &nbsp;·&nbsp;
+    <a href="tel:01614920011">0161 492 0011</a>
+  </p>
+  <p>&copy; 2025 ApexFlow Plumbing. All rights reserved. &nbsp;|&nbsp; Gas Safe Registered No. 584921 &nbsp;|&nbsp; Company No. 09182374</p>
+</footer>
+
+<script>
+/* Cursor glow */
+const glow = document.getElementById('cursorGlow');
+document.addEventListener('mousemove', e => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+
+/* Particles */
+const pc = document.getElementById('particles');
+for (let i = 0; i < 18; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random() * 4 + 2;
+  p.style.cssText = `
+    width:${size}px;height:${size}px;
+    left:${Math.random() * 100}%;
+    animation-duration:${Math.random() * 15 + 10}s;
+    animation-delay:${Math.random() * 10}s;
+  `;
+  pc.appendChild(p);
+}
+
+/* Scroll reveal */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* Count up */
+function animateCount(el) {
+  const target = parseInt(el.dataset.target);
+  const duration = 2000;
+  const step = target / (duration / 16);
+  let current = 0;
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= target) { current = target; clearInterval(timer); }
+    el.textContent = Math.floor(current);
+  }, 16);
+}
+const countObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { animateCount(e.target); countObs.unobserve(e.target); }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.count-up').forEach(el => countObs.observe(el));
+
+/* Header scroll */
+window.addEventListener('scroll', () => {
+  document.getElementById('mainHeader').style.background =
+    window.scrollY > 60 ? 'rgba(6,14,30,0.97)' : 'rgba(6,14,30,0.85)';
+});
+
+/* Form */
+function submitForm() {
+  const name = document.getElementById('fname').value.trim();
+  const phone = document.getElementById('fphone').value.trim();
+  const problem = document.getElementById('fproblem').value;
+  if (!name || !phone || !problem) {
+    alert('Please fill in your name, phone number, and select a service.');
+    return;
+  }
+  const msg = document.getElementById('successMsg');
+  msg.style.display = 'block';
+  ['fname','fphone','fproblem','fdetails'].forEach(id => document.getElementById(id).value = '');
+  msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+</script>
+</body>
+</html>
